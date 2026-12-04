@@ -33,23 +33,49 @@ DATA_API = "https://data-api.polymarket.com/v2"
 LB_V2 = f"{DATA_API}/leaderboard"   # lb-api.polymarket.com retired too
 
 
+class DataApiError(RuntimeError):
+    """A v2 read failed after retries. Raised instead of returning partial
+    data: a half-read wallet feed would let scan_tracked advance last_seen_ts
+    past fills it never saw, losing those alerts for good."""
+
+
+_RETRY_STATUSES = {429, 500, 502, 503, 504}
+
+
+def _v2_get(path: str, params: dict):
+    """One v2 GET, retrying rate limits (429) and server errors with backoff
+    (honouring Retry-After). Heavy scans hit 429 on ~1% of requests; v1-era
+    code treated that as "no more data" and silently truncated."""
+    delay = 1.0
+    for attempt in range(6):
+        try:
+            resp = _session.get(f"{DATA_API}{path}", params=params, timeout=60)
+        except requests.RequestException as e:
+            if attempt == 5:
+                raise DataApiError(f"{path}: {e}") from e
+            time.sleep(delay); delay *= 2
+            continue
+        if resp.ok:
+            return resp.json()
+        if resp.status_code not in _RETRY_STATUSES or attempt == 5:
+            raise DataApiError(f"{path} HTTP {resp.status_code}: {resp.text[:200]}")
+        wait = resp.headers.get("Retry-After")
+        try:
+            pause = float(wait) if wait else delay
+        except ValueError:
+            pause = delay
+        time.sleep(min(pause, 30)); delay *= 2
+
+
 def _v2_iter(path: str, params: dict, cursor: Optional[str] = None):
     """Yield (rows, next_cursor) pages from a v2 endpoint until exhausted.
-    Unknown params are a hard 400 on v2 (v1 silently ignored them), so a
-    failure is logged rather than read as "no data"."""
+    Raises DataApiError if a page can't be read even after retries — never
+    yields a silently truncated result."""
     while True:
         p = dict(params)
         if cursor:
             p["cursor"] = cursor
-        try:
-            resp = _session.get(f"{DATA_API}{path}", params=p, timeout=60)
-        except requests.RequestException as e:
-            log.warning("data-api %s failed: %s", path, e)
-            return
-        if not resp.ok:
-            log.warning("data-api %s HTTP %s: %s", path, resp.status_code, resp.text[:200])
-            return
-        body = resp.json()
+        body = _v2_get(path, p)
         rows = body.get("data") or []
         pg = body.get("pagination") or {}
         cursor = pg.get("next_cursor") if pg.get("has_more") else None
@@ -461,7 +487,12 @@ def _recent_trades(wallet: str, limit: int = 100, offset: int = 0) -> List[dict]
     params = {"user": wallet, "limit": page_size, "takerOnly": "false"}
     out: List[dict] = []
     while pos < offset + limit:
-        page, nxt = next(_v2_iter("/trades", params, cursor), ([], None))
+        try:
+            page, nxt = next(_v2_iter("/trades", params, cursor), ([], None))
+        except DataApiError as e:
+            log.warning("recent trades for %s: %s", wallet[:10], e)
+            cursor = None
+            break
         lo, hi = max(offset - pos, 0), offset + limit - pos
         out.extend(_v1_trade(r) for r in page[lo:hi])
         pos += len(page)
