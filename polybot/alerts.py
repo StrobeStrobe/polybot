@@ -289,7 +289,9 @@ def alert_tracked(cfg: Config, a: dict) -> None:
         drift = f"{now_p:.2f} ({now_p - their_p:+.2f} vs their entry)"
         msg += f" | now {drift}"
     tag = _sport_tag(a)
-    stag = _size_tag(a)
+    # Sells carry no size tag: the bucket would come from the sale proceeds, not
+    # the original stake, so a $6k bet cashed at $11k showed the wrong record.
+    stag = "" if side == "SELL" else _size_tag(a)
     note = (a.get("note") or "").strip()
     wallet = a.get("wallet", "")
     profile = v["profile"].format(w=wallet) if wallet else ""
@@ -309,7 +311,8 @@ def alert_tracked(cfg: Config, a: dict) -> None:
         "title": f"{emoji} {title}",
         "color": GREEN if side == "BUY" else RED if side == "SELL" else BLUE,
         "description": (f"`{v['label']}`  **{a.get('title')}**\n{pick}\n"
-                        f"{tag}\n{stag}"
+                        f"{tag}"
+                        + (f"\n{stag}" if stag else "")
                         + (f"\n📌 {note}" if note else "")
                         + (f"\n{links}" if links else "")),
         "fields": [
@@ -318,11 +321,13 @@ def alert_tracked(cfg: Config, a: dict) -> None:
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     post_discord(cfg, embed)
-    print(f"\n{'=' * 70}\n{emoji} [{v['label']}] {title}\n{msg}\n{tag}\n{stag}\n"
+    print(f"\n{'=' * 70}\n{emoji} [{v['label']}] {title}\n{msg}\n{tag}\n"
+          + (f"{stag}\n" if stag else "")
           + (f"📌 {note}\n" if note else "")
           + f"{profile}\n{url}\n{'=' * 70}")
     _log_alert(cfg, f"TRACK| {v['label']} | {a.get('label')} | {wallet} | "
-                    f"{side} {msg} | {tag} | {stag}"
+                    f"{side} {msg} | {tag}"
+                    + (f" | {stag}" if stag else "")
                     + (f" | 📌 {note}" if note else "") + f" | {url}")
 
 
