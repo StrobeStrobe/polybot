@@ -5205,24 +5205,6 @@
    "note": ""
   },
   {
-   "wallet": "0x27f738fe203827445690339104aae35b20bc44b0",
-   "label": "ic4cream",
-   "venue": "polymarket",
-   "added_at": "2026-11-11T03:06:24.438212+00:00",
-   "last_seen_ts": 1794366384,
-   "by_sport": {},
-   "by_size": {},
-   "recent_sport": {},
-   "sports_refreshed_at": "",
-   "record_from": "",
-   "record_to": "",
-   "record_trades": 0,
-   "open_alerts": {},
-   "min_usd": 1000.0,
-   "sports": [],
-   "note": ""
-  },
-  {
    "wallet": "0xe5241830e8876c115d7dc8311ad9f43d85fdd34f",
    "label": "GamblingOdyssey",
    "venue": "polymarket",
@@ -5239,27 +5221,6 @@
    "min_usd": 1000.0,
    "sports": [
     "NHL"
-   ],
-   "note": ""
-  },
-  {
-   "wallet": "0x684baa57c338c2549aec0aa3f034f695d72a8409",
-   "label": "monkeymashingkeyboard",
-   "venue": "polymarket",
-   "added_at": "2026-12-04T15:56:52.251644+00:00",
-   "last_seen_ts": 1796399812,
-   "by_sport": {},
-   "by_size": {},
-   "recent_sport": {},
-   "sports_refreshed_at": "",
-   "record_from": "",
-   "record_to": "",
-   "record_trades": 0,
-   "open_alerts": {},
-   "min_usd": 10000.0,
-   "sports": [
-    "NCAAB",
-    "NBA"
    ],
    "note": ""
   },
