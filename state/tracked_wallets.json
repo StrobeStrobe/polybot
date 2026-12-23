@@ -5040,46 +5040,6 @@
     "NBA"
    ],
    "note": ""
-  },
-  {
-   "wallet": "0x5e6e2c3f06686f2607b86c90e35f536e81a1be00",
-   "label": "shekelmeister",
-   "venue": "polymarket",
-   "added_at": "2026-12-04T15:56:53.318630+00:00",
-   "last_seen_ts": 1796399813,
-   "by_sport": {},
-   "by_size": {},
-   "recent_sport": {},
-   "sports_refreshed_at": "",
-   "record_from": "",
-   "record_to": "",
-   "record_trades": 0,
-   "open_alerts": {},
-   "min_usd": 5000.0,
-   "sports": [
-    "NBA"
-   ],
-   "note": ""
-  },
-  {
-   "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a",
-   "label": "tigerz",
-   "venue": "polymarket",
-   "added_at": "2026-12-04T15:56:53.829085+00:00",
-   "last_seen_ts": 1796399813,
-   "by_sport": {},
-   "by_size": {},
-   "recent_sport": {},
-   "sports_refreshed_at": "",
-   "record_from": "",
-   "record_to": "",
-   "record_trades": 0,
-   "open_alerts": {},
-   "min_usd": 500.0,
-   "sports": [
-    "NCAAB"
-   ],
-   "note": ""
   }
  ]
 }
