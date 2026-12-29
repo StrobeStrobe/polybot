@@ -5040,6 +5040,24 @@
     "NBA"
    ],
    "note": ""
+  },
+  {
+   "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a",
+   "label": "GetsOnBase",
+   "venue": "polymarket",
+   "added_at": "2026-12-29T03:20:48.598170+00:00",
+   "last_seen_ts": 1798514448,
+   "by_sport": {},
+   "by_size": {},
+   "recent_sport": {},
+   "sports_refreshed_at": "",
+   "record_from": "",
+   "record_to": "",
+   "record_trades": 0,
+   "open_alerts": {},
+   "min_usd": 10000.0,
+   "sports": [],
+   "note": ""
   }
  ]
 }
