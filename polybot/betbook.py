@@ -35,7 +35,7 @@ log = logging.getLogger("polybot.betbook")
 
 OVERLAP_S = 3600            # re-read the last hour each sync: late-indexed fills
 VOID_CHECK_AFTER_S = 14 * 86400   # an "open" bet this stale may be a void market
-RECENT_N = 100
+RECENT_N = 50
 
 
 def _path(cfg: Config, wallet: str) -> Path:

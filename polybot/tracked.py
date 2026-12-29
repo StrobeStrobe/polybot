@@ -206,7 +206,7 @@ def refresh_tracked_sports(cfg: Config, tracked: TrackedList, force: bool = Fals
             book = betbook.sync(cfg, w.wallet, cache, cc.tracked_max_trades)
             rec = betbook.records(book)
             w.by_sport = rec["by_sport"]          # lifetime, per sport
-            w.recent_sport = rec["recent_sport"]  # newest 100 bets, per sport
+            w.recent_sport = rec["recent_sport"]  # newest 50 bets, per sport
             w.by_size = rec["by_size"]            # lifetime, per stake tier
             # Span of the history, so alerts can show what the record covers
             # (and flag it when the data is stale).

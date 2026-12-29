@@ -212,7 +212,7 @@ def _sport_tag(a: dict) -> str:
 
 
 def _recent_form(life: dict, recent: Optional[dict]) -> str:
-    """' · last 100: 49% W, -1.2% edge, $-12,340 📉' — recent form beside the
+    """' · last 50: 49% W, -1.2% edge, $-12,340 📉' — recent form beside the
     lifetime record. Omitted when the lifetime record IS the recent window
     (fewer bets than the window) or the window is too small to mean anything.
     The arrow flags a split — lifetime and recent edge on opposite sides of 0:

@@ -5058,6 +5058,27 @@
    "min_usd": 10000.0,
    "sports": [],
    "note": ""
+  },
+  {
+   "wallet": "0x54ce7dd357766fc3255645e55ef41edd51cc9f80",
+   "label": "mde4life1986",
+   "venue": "polymarket",
+   "added_at": "2026-12-29T03:32:21.498535+00:00",
+   "last_seen_ts": 1798515141,
+   "by_sport": {},
+   "by_size": {},
+   "recent_sport": {},
+   "sports_refreshed_at": "",
+   "record_from": "",
+   "record_to": "",
+   "record_trades": 0,
+   "open_alerts": {},
+   "min_usd": 2500.0,
+   "sports": [
+    "NCAAF",
+    "NCAAB"
+   ],
+   "note": ""
   }
  ]
 }
